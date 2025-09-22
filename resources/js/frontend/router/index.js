@@ -1,9 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Home from '../components/Home.vue';
 import About from '../components/About.vue';
+import Dashboard from '../user/Dashboard.vue';
 
 const routes = [
-  { path: '/', component: Home },
+  { path: '/', component: Dashboard },
   { path: '/about', component: About },
 ]
 
