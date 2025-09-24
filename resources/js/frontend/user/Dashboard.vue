@@ -1,80 +1,7 @@
 <template>
     <div :class="{ 'dark': darkMode, 'light': !darkMode }" class="min-h-screen flex">
-        <!-- Sidebar Navigation -->
-        <aside class="w-64 min-h-screen hidden lg:block theme-transition"
-            :class="darkMode ? 'bg-gray-900 text-white' : 'bg-white text-gray-800 shadow-sm'">
-            <div class="p-5 border-b" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
-                <h1 class="text-xl font-bold flex items-center">
-                    <i class="fas fa-wifi mr-2 text-blue-500"></i> Satisync Internet
-                </h1>
-                <p class="text-sm mt-1" :class="darkMode ? 'text-gray-400' : 'text-gray-600'">Samsung, Samsung Group</p>
-            </div>
-
-            <nav class="p-4 flex flex-col h-[calc(100vh-80px)]">
-                <div class="flex-1">
-                    <div class="mb-8">
-                        <h2 class="text-xs uppercase tracking-wider mb-3 pl-2"
-                            :class="darkMode ? 'text-blue-400' : 'text-blue-600'">Main</h2>
-                        <ul>
-                            <li v-for="item in mainNav" :key="item" class="mb-2">
-                                <a href="#" class="flex items-center p-2 rounded-lg theme-transition"
-                                    :class="darkMode ? 'hover:bg-gray-800' : 'hover:bg-blue-50'">
-                                    <i class="fas fa-home mr-3 w-5"
-                                        :class="darkMode ? 'text-blue-400' : 'text-blue-600'"></i> {{ item }}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="mb-8">
-                        <h2 class="text-xs uppercase tracking-wider mb-3 pl-2"
-                            :class="darkMode ? 'text-blue-400' : 'text-blue-600'">Activity</h2>
-                        <ul>
-                            <li v-for="item in activityNav" :key="item" class="mb-2">
-                                <a href="#" class="flex items-center p-2 rounded-lg theme-transition"
-                                    :class="darkMode ? 'hover:bg-gray-800' : 'hover:bg-blue-50'">
-                                    <i class="fas fa-tasks mr-3 w-5"
-                                        :class="darkMode ? 'text-blue-400' : 'text-blue-600'"></i> {{ item }}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h2 class="text-xs uppercase tracking-wider mb-3 pl-2"
-                            :class="darkMode ? 'text-blue-400' : 'text-blue-600'">Others</h2>
-                        <ul>
-                            <li v-for="item in othersNav" :key="item" class="mb-2">
-                                <a href="#" class="flex items-center p-2 rounded-lg theme-transition"
-                                    :class="darkMode ? 'hover:bg-gray-800' : 'hover:bg-blue-50'">
-                                    <i class="fas fa-bell mr-3 w-5"
-                                        :class="darkMode ? 'text-blue-400' : 'text-blue-600'"></i> {{ item }}
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Dark/Light Mode Toggle at Bottom of Sidebar -->
-                <div class="pt-4 border-t" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
-                    <div class="p-2 rounded-lg text-center" :class="darkMode ? 'bg-gray-800' : 'bg-blue-50'">
-                        <span class="text-sm font-medium mb-2 block">Theme</span>
-                        <div class="flex space-x-2 justify-center">
-                            <button @click="setLightMode"
-                                class="mode-button p-2 rounded-lg flex items-center justify-center"
-                                :class="!darkMode ? 'bg-blue-600 text-white active' : 'bg-gray-300 text-gray-700'">
-                                <i class="fas fa-sun mr-1"></i> Light
-                            </button>
-                            <button @click="setDarkMode"
-                                class="mode-button p-2 rounded-lg flex items-center justify-center"
-                                :class="darkMode ? 'bg-blue-600 text-white active' : 'bg-gray-700 text-gray-300'">
-                                <i class="fas fa-moon mr-1"></i> Dark
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        </aside>
+        <Sidebar :dark-mode="darkMode" :main-nav="mainNav" :activity-nav="activityNav" :others-nav="othersNav"
+            :social-media="socialMedia" :offers="offers" :setDarkMode="setDarkMode" :setLightMode="setLightMode" />
 
         <!-- Main Content -->
         <main class="flex-1 overflow-auto theme-transition p-5" :class="darkMode ? 'bg-gray-800' : 'bg-gray-100'">
@@ -233,14 +160,9 @@
                             <div class="bg-white px-4 py-4 border-1 border-gray-200 rounded-lg flex flex-row items-center"
                                 style="background-image: url('https://i.postimg.cc/5tXz7j7v/Gradient.png');background-repeat: no-repeat;background-size: contain;">
                                 <div class="bg-blue-200 p-2 rounded-full text-blue-600">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor"
-                                        stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"
-                                        class="css-i6dzq1">
-                                        <circle cx="18" cy="5" r="3"></circle>
-                                        <circle cx="6" cy="12" r="3"></circle>
-                                        <circle cx="18" cy="19" r="3"></circle>
-                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                                        <path fill="currentColor"
+                                            d="M6 4H4V2h16v2h-2v2c0 1.615-.816 2.915-1.844 3.977c-.703.726-1.558 1.395-2.425 2.023c.867.628 1.722 1.297 2.425 2.023C17.184 15.085 18 16.385 18 18v2h2v2H4v-2h2v-2c0-1.615.816-2.915 1.844-3.977c.703-.726 1.558-1.395 2.425-2.023c-.867-.628-1.722-1.297-2.425-2.023C6.816 8.915 6 7.615 6 6zm2 0v2c0 .885.434 1.71 1.281 2.586c.727.751 1.674 1.454 2.719 2.192c1.045-.738 1.992-1.441 2.719-2.192C15.566 7.71 16 6.885 16 6V4zm4 9.222c-1.045.738-1.992 1.441-2.719 2.192C8.434 16.29 8 17.115 8 18v2h8v-2c0-.885-.434-1.71-1.281-2.586c-.727-.751-1.674-1.454-2.719-2.192" />
                                     </svg>
                                 </div>
                                 <div class="flex flex-col ml-4 gap-2">
@@ -379,7 +301,8 @@
                                     <div class="space-x-2">
                                         <span>Rows per page</span>
                                         <select
-                                            class="border rounded border-gray-600 bg-white w-12 h-7 outline-none px-1" v-model="itemsPerPage">
+                                            class="border rounded border-gray-600 bg-white w-12 h-7 outline-none px-1"
+                                            v-model="itemsPerPage">
                                             <option value="10">10</option>
                                             <option value="20">20</option>
                                             <option value="30">30</option>
@@ -437,12 +360,74 @@
 
                     </div>
                 </div>
+
+
+
             </div>
+
+
         </main>
+
+
     </div>
+
+    <div class="relative w-full h-24 grid grid-cols-2 gap-20 text-gray-600 flex-1 sm:hidden">
+        <!-- Left Menu Section -->
+        <div class="relative z-10 bg-blue-600 grid grid-cols-2 place-items-center rounded-r-[2rem]">
+            <button class="btn p-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M20 20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3zM8 15v2h8v-2z" />
+                </svg>
+            </button>
+            <button class="btn p-3">
+                <img src="https://i.postimg.cc/5tyJwrjb/payment.png" class="w-8 h-8" alt="Payment">
+            </button>
+        </div>
+
+        <!-- Right Menu Section -->
+        <div class="relative z-10 bg-blue-600 grid grid-cols-2 place-items-center rounded-l-[2rem]">
+            <button class="btn p-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="32" viewBox="0 0 576 512">
+                    <path fill="currentColor"
+                        d="M425.5 7c-6.9-6.9-17.2-8.9-26.2-5.2S384.5 14.3 384.5 24v56h-48c-88.4 0-160 71.6-160 160c0 46.7 20.7 80.4 43.6 103.4c8.1 8.2 16.5 14.9 24.3 20.4c9.2 6.5 21.7 5.7 30.1-1.9s10.2-20 4.5-29.8c-3.6-6.3-6.5-14.9-6.5-26.7c0-36.2 29.3-65.5 65.5-65.5h46.5v56c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2l136-136c9.4-9.4 9.4-24.6 0-33.9zm7 97V81.9l78.1 78.1l-78.1 78.1V216c0-13.3-10.7-24-24-24H338c-50.9 0-93.9 33.5-108.3 79.6c-3.3-9.4-5.2-19.8-5.2-31.6c0-61.9 50.1-112 112-112h72c13.3 0 24-10.7 24-24m-320-8c-44.2 0-80 35.8-80 80v256c0 44.2 35.8 80 80 80h256c44.2 0 80-35.8 80-80v-24c0-13.3-10.7-24-24-24s-24 10.7-24 24v24c0 17.7-14.3 32-32 32h-256c-17.7 0-32-14.3-32-32V176c0-17.7 14.3-32 32-32h24c13.3 0 24-10.7 24-24s-10.7-24-24-24z" />
+                </svg>
+            </button>
+            <button class="btn p-3">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Central Button -->
+        <div
+            class="absolute z-10 -top-20 left-1/2 -translate-x-1/2 h-24 w-24 bg-gray-800 rounded-full border-8 border-gray-800">
+            <button
+                class="central-btn rounded-full w-full h-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center">
+                <div class="text-white">
+                    <img src="https://i.postimg.cc/RVyypNW2/menu.png" class="w-10 h-10" alt="Menu">
+                </div>
+            </button>
+        </div>
+        <div
+            class="absolute z-1 -top-21 left-1/2 -translate-x-1/2 h-[122px] w-[122px] bg-white rounded-full">
+            <button
+                class="central-btn rounded-full w-full h-full bg-white  flex items-center justify-center">
+            </button>
+        </div>
+
+        <!-- Blue Background Shape - Fixed -->
+        <div class="absolute z-[0] bottom-0 h-[80%] left-1/2 -translate-x-1/2 w-1/2 bg-blue-500 rounded-t-lg">
+        </div>
+    </div>
+
 </template>
 <script setup>
 import { computed, onMounted, ref, watchEffect } from 'vue';
+import Sidebar from './sidebar.vue';
 
 const darkMode = ref(false);
 const mainNav = ref(['Home', 'Offer', 'Package']);
@@ -530,9 +515,9 @@ const itemsPerPage = ref(10);
 const currentPage = ref(1);
 
 watchEffect(() => {
-  if (tableData.length < itemsPerPage.value) {
-    itemsPerPage.value = tableData.length;
-  }
+    if (tableData.length < itemsPerPage.value) {
+        itemsPerPage.value = tableData.length;
+    }
 });
 
 const totalPages = computed(() => {

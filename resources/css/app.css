@@ -8,4 +8,8 @@
 @theme {
     --font-sans: "Geist Sans", sans-serif;
     --font-mono: "Geist Mono", monospace;
+} 
+
+.btn {
+    @apply hover:text-purple-500 active:-translate-y-1 transition duration-150;
 }
