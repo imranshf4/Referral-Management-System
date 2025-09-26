@@ -1,7 +1,7 @@
 <template>
     <!-- Sidebar Navigation -->
-    <aside class="min-h-screen theme-transition px-4 fixed top-0 left-0 z-40 lg:static" :class="[
-        darkMode ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-800 shadow-sm',
+    <aside class="min-h-screen theme-transition px-4 fixed top-0 left-0 z-40 lg:static bg-[url('https://i.postimg.cc/pV3dCkyV/Gradient1.png')] bg-no-repeat" :class="[
+        darkMode ? 'bg-slate-950 text-white' : 'bg-gray-100 text-gray-800 shadow-sm',
         sidebarOpen ? 'block' : 'hidden',
         'lg:block lg:w-3/12 xl:w-2/12'
     ]">
@@ -21,10 +21,8 @@
                         <li v-for="item in mainNav" :key="item" class="mb-2">
                             <a href="#" class="flex items-center p-2 rounded-lg theme-transition"
                                 :class="darkMode ? 'hover:bg-gray-800' : 'hover:bg-blue-50'">
-                                <span class="w-5 h-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                    <path fill="currentColor"
-                                        d="M20 20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3zM8 15v2h8v-2z" />
-                                </svg></span> {{ item }}
+                                <i class="fas fa-home mr-3 w-5"
+                                    :class="darkMode ? 'text-blue-400' : 'text-blue-600'"></i> {{ item }}
                             </a>
                         </li>
                     </ul>

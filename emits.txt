@@ -1,0 +1,13 @@
+const emit = defineEmits(['update:itemsPerPage']);
+
+<select
+  :value="props.itemsPerPage"
+  @change="event => emit('update:itemsPerPage', Number(event.target.value))"
+  class="border rounded border-gray-600 bg-gray-50 sm:bg-white w-12 h-7 outline-none"
+>
+  <option value="10">10</option>
+  <option value="20">20</option>
+</select>
+
+Parent component usage:
+<ReferralHistoryTable v-model:itemsPerPage="itemsPerPage" />

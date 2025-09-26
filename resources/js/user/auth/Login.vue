@@ -21,7 +21,7 @@
                             </div>
                             <input id="email" type="email" v-model="loginForm.email"
                                 class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
-                                placeholder="you@example.com" required>
+                                placeholder="you@example.com">
                         </div>
                     </div>
 
@@ -33,7 +33,7 @@
                             </div>
                             <input id="password" :type="showPassword ? 'text' : 'password'" v-model="loginForm.password"
                                 class="pl-10 pr-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
-                                placeholder="••••••••" required>
+                                placeholder="••••••••">
                             <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center"
                                 @click="showPassword = !showPassword">
                                 <i
@@ -114,17 +114,17 @@
                 <form @submit.prevent="handleRegister" class="space-y-6">
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">First
-                                Name</label>
-                            <input id="firstName" type="text" v-model="registerForm.firstName"
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input id="name" type="text" v-model="registerForm.name"
                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
-                                placeholder="John" required>
+                                placeholder="Enter Name">
+                            <p v-if="errors.name" class="text-red-500 text-sm">{{ errors.name[0] }}</p>
                         </div>
                         <div>
-                            <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
-                            <input id="lastName" type="text" v-model="registerForm.lastName"
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input id="phone" type="text" v-model="registerForm.phone"
                                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
-                                placeholder="Doe" required>
+                                placeholder="Enter Phone">
                         </div>
                     </div>
 
@@ -137,8 +137,10 @@
                             </div>
                             <input id="reg-email" type="email" v-model="registerForm.email"
                                 class="pl-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
-                                placeholder="you@example.com" required>
+                                placeholder="you@example.com">
+                            
                         </div>
+                        <p v-if="errors.email" class="text-red-500 text-sm">{{ errors.email[0] }}</p>
                     </div>
 
                     <div>
@@ -150,13 +152,14 @@
                             <input id="reg-password" :type="showRegPassword ? 'text' : 'password'"
                                 v-model="registerForm.password"
                                 class="pl-10 pr-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
-                                placeholder="••••••••" required>
+                                placeholder="••••••••"> 
                             <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center"
                                 @click="showRegPassword = !showRegPassword">
                                 <i
                                     :class="showRegPassword ? 'fas fa-eye-slash text-gray-400' : 'fas fa-eye text-gray-400'"></i>
                             </button>
                         </div>
+                        <p v-if="errors.password" class="text-red-500 text-sm">{{ errors.password[0] }}</p>
                     </div>
 
                     <div>
@@ -167,9 +170,9 @@
                                 <i class="fas fa-lock text-gray-400"></i>
                             </div>
                             <input id="confirm-password" :type="showConfirmPassword ? 'text' : 'password'"
-                                v-model="registerForm.confirmPassword"
+                                v-model="registerForm.password_confirmation"
                                 class="pl-10 pr-10 w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
-                                placeholder="••••••••" required>
+                                placeholder="••••••••">
                             <button type="button" class="absolute inset-y-0 right-0 pr-3 flex items-center"
                                 @click="showConfirmPassword = !showConfirmPassword">
                                 <i
@@ -237,6 +240,7 @@ const showConfirmPassword = ref(false);
 const isLoading = ref(false);
 
 const router = useRouter();
+const errors = ref({})
 const loginForm = ref({
     email: '',
     password: '',
@@ -244,18 +248,17 @@ const loginForm = ref({
 });
 
 const registerForm = ref({
-    firstName: '',
-    lastName: '',
+    name: '',
+    phone: '',
     email: '',
     password: '',
-    confirmPassword: '',
+    password_confirmation: '',
     agreeTerms: false
 });
 
 const handleLogin = async () => {
     isLoading.value = true;
     try {
-        // await axios.get('http://127.0.0.1:8000/sanctum/csrf-cookie');
         const response = await axios.post('/api/login', loginForm.value);
         isLoading.value = false;
         console.log('response:', response.data);
@@ -273,21 +276,27 @@ const handleLogin = async () => {
 
 
 const handleRegister = () => {
-    if (registerForm.value.password !== registerForm.value.confirmPassword) {
-        alert('Passwords do not match!');
-        return;
-    }
-
-    if (!registerForm.value.agreeTerms) {
-        alert('Please agree to the terms and conditions');
-        return;
-    }
-
     isLoading.value = true;
-    // Simulate API call
-    setTimeout(() => {
+    errors.value = {};
+    
+    try {
+        axios.post('/api/register', registerForm.value)
+            .then(response => {
+                isLoading.value = false;
+                currentView.value = 'success';
+            })
+            .catch(error => {
+                isLoading.value = false;
+                if (error.response && error.response.data.errors) {
+                    errors.value = error.response.data.errors;
+                } else {
+                    alert(error.response?.data?.message || 'Registration failed');
+                }
+            });
+    } catch (error) {
         isLoading.value = false;
-        currentView.value = 'success';
-    }, 1500);
+        alert(error.response?.data?.message || 'Registration failed');
+    }
+
 };
 </script>
