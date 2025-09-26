@@ -1,7 +1,10 @@
 <template>
     <!-- Sidebar Navigation -->
-    <aside class="w-64 min-h-screen hidden lg:block theme-transition"
-        :class="darkMode ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-800 shadow-sm'">
+    <aside class="min-h-screen theme-transition px-4 fixed top-0 left-0 z-40 lg:static" :class="[
+        darkMode ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-800 shadow-sm',
+        sidebarOpen ? 'block' : 'hidden',
+        'lg:block lg:w-[13%]'
+    ]">
         <div class="p-5 border-b" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
             <h1 class="text-xl font-bold flex items-center">
                 <i class="fas fa-wifi mr-2 text-blue-500"></i> Satisync Internet
@@ -9,7 +12,7 @@
             <p class="text-sm mt-1" :class="darkMode ? 'text-gray-400' : 'text-gray-600'">Samsung, Samsung Group</p>
         </div>
 
-        <nav class="p-4 flex flex-col h-[calc(100vh-80px)]">
+        <nav>
             <div class="flex-1">
                 <div class="mb-8">
                     <h2 class="text-xs uppercase tracking-wider mb-3 pl-2"
@@ -18,8 +21,10 @@
                         <li v-for="item in mainNav" :key="item" class="mb-2">
                             <a href="#" class="flex items-center p-2 rounded-lg theme-transition"
                                 :class="darkMode ? 'hover:bg-gray-800' : 'hover:bg-blue-50'">
-                                <i class="fas fa-home mr-3 w-5"
-                                    :class="darkMode ? 'text-blue-400' : 'text-blue-600'"></i> {{ item }}
+                                <span class="w-5 h-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                    <path fill="currentColor"
+                                        d="M20 20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9H1l10.327-9.388a1 1 0 0 1 1.346 0L23 11h-3zM8 15v2h8v-2z" />
+                                </svg></span> {{ item }}
                             </a>
                         </li>
                     </ul>
@@ -70,7 +75,8 @@
                         :class="!darkMode ? 'px-5 py-2 rounded-lg bg-blue-50 text-blue-600 active' : 'text-gray-700 px-5 py-2'">
                         <span :class="!darkMode ? 'w-2 h-2 bg-blue-600 rounded-full' : 'hidden'"></span> Light
                     </button>
-                    <button @click="setDarkMode" class="mode-button p-2 rounded-lg flex items-center justify-center gap-4"
+                    <button @click="setDarkMode"
+                        class="mode-button p-2 rounded-lg flex items-center justify-center gap-4"
                         :class="darkMode ? 'px-5 py-2 rounded-lg bg-blue-50 text-blue-600' : 'text-gray-700 px-5 py-2'">
                         <span :class="darkMode ? 'w-2 h-2 bg-blue-600 rounded-full' : 'hidden'"></span> Dark
                     </button>
@@ -78,6 +84,7 @@
             </div>
         </nav>
     </aside>
+
 </template>
 
 <script setup>
@@ -112,6 +119,10 @@ const props = defineProps({
     setLightMode: {
         type: Function,
         default: () => { }
+    },
+    sidebarOpen: {
+        type: Boolean,
+        default: false
     }
 });
 </script>
