@@ -10,7 +10,7 @@
             <header
                 class="flex justify-between items-center theme-transition border-b border-gray-100  px-7 py-4 rounded-t-lg relative"
                 :class="darkMode ? 'bg-gray-900 text-white' : ' bg-gray-50 sm:bg-white  text-gray-800'">
-                <div class="w-2/8 relative">
+                <div class="w-4/8 sm:w-3/8 lg:w-2/8 relative">
                     <input type="text" placeholder="Type a command or search..."
                         class=" bg-gray-50 sm:bg-white  focus:outline-none focus:shadow-outline border border-gray-300 rounded-lg py-2 px-4 pl-10 block w-full appearance-none leading-normal focus:ring-2 focus:ring-blue-600 focus:shadow-blue-300">
                     <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
@@ -251,8 +251,8 @@
                             </tbody>
                         </table>
 
-                        <!-- Mobile Cards -->
-                        <table class="min-w-full divide-gray-200 md:table border border-gray-200 block sm:hidden">
+                        <!-- Mobile Table -->
+                        <table class="sm:hidden min-w-full divide-gray-200 table border border-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
                                     <th v-for="(header, index) in mobileHeaders" :key="index"
