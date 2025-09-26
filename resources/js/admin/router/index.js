@@ -1,14 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import About from '../components/About.vue';
-import Dashboard from '../user/Dashboard.vue';
+import Login from '../auth/Login.vue';
+import Dashboard from '../Dashboard.vue';
 
 const routes = [
-  { path: '/', component: Dashboard },
-  { path: '/about', component: About },
+  { path: '/dashboard', component: Dashboard },
+  { path: '/login', component: Login },
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory('/admin'),
   routes,
 })
 

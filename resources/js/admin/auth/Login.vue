@@ -226,7 +226,9 @@
 </template>
 
 <script setup>
+import axios from 'axios';
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 const currentView = ref('login');
 const showPassword = ref(false);
@@ -234,6 +236,7 @@ const showRegPassword = ref(false);
 const showConfirmPassword = ref(false);
 const isLoading = ref(false);
 
+const router = useRouter();
 const loginForm = ref({
     email: '',
     password: '',
@@ -249,14 +252,25 @@ const registerForm = ref({
     agreeTerms: false
 });
 
-const handleLogin = () => {
+const handleLogin = async () => {
     isLoading.value = true;
-    // Simulate API call
-    setTimeout(() => {
+    try {
+        // await axios.get('http://127.0.0.1:8000/sanctum/csrf-cookie');
+        const response = await axios.post('/api/admin/login', loginForm.value);
         isLoading.value = false;
-        alert(`Login attempted with:\nEmail: ${loginForm.value.email}\nPassword: ${loginForm.value.password}`);
-    }, 1500);
+        console.log('response:', response.data);
+
+        if (response.data.success) {
+            router.push(response.data.redirect);
+        } else {
+            alert(response.data.message);
+        }
+    } catch (error) {
+        isLoading.value = false;
+        alert(error.response?.data?.message || 'Login failed');
+    }
 };
+
 
 const handleRegister = () => {
     if (registerForm.value.password !== registerForm.value.confirmPassword) {

@@ -3,7 +3,7 @@
     <aside class="min-h-screen theme-transition px-4 fixed top-0 left-0 z-40 lg:static" :class="[
         darkMode ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-800 shadow-sm',
         sidebarOpen ? 'block' : 'hidden',
-        'lg:block lg:w-[13%]'
+        'lg:block lg:w-3/12 xl:w-2/12'
     ]">
         <div class="p-5 border-b" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
             <h1 class="text-xl font-bold flex items-center">
