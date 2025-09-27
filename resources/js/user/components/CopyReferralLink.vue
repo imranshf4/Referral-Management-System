@@ -1,9 +1,9 @@
 <template>
     <div class="w-full xl:w-3/8 bg-blue-600 px-7 py-5 rounded-lg flex flex-col justify-between">
-        <h1 class="text-3xl font-bold mb-2 text-white">Refried friend and Get ৳10 off Get up to ৳600.
+        <h1 class="text-3xl font-bold mb-2" :class="darkMode ? 'text-white/60' : 'text-white'">Refried friend and Get ৳10 off Get up to ৳600.
         </h1>
         <div>
-            <p class="text-sm text-white mb-1">Your referral invite link</p>
+            <p class="text-sm mb-1" :class="darkMode ? 'text-white/60' : 'text-white'">Your referral invite link</p>
             <div class="flex flex-row gap-2">
                 <input type="text" placeholder="saltsync.com/EApVptt1jL3saltsync.com/EApVptt1jL3" v-model="referralLink"
                     class="bg-blue-600 focus:outline-none focus:shadow-outline border border-gray-50 rounded-lg px-4 block w-full appearance-none leading-normal focus:ring-2 focus:ring-blue-600">
@@ -18,7 +18,7 @@
         </div>
         <div class="flex flex-row justify-between gap-4 mt-4">
             <div>
-                <p class="text-white text-sm">Share with</p>
+                <p class="text-sm" :class="darkMode ? 'text-white/60' : 'text-white'">Share with</p>
                 <div class="flex flex-row gap-2 mt-1.5">
                     <a href="" class="px-2 py-2 flex items-center justify-center  bg-gray-50 sm:bg-white  rounded-lg">
                         <img src="https://i.postimg.cc/261rrySm/WhatsApp.png" alt="">
@@ -43,7 +43,7 @@
                 </div>
             </div>
             <div>
-                <p class="text-white text-sm">Scan Me</p>
+                <p class="text-sm" :class="darkMode ? 'text-white/60' : 'text-white'">Scan Me</p>
                 <img src="https://i.postimg.cc/6QQSR0jt/image-2.png" class="w-14 h-14 mt-1.5" alt="">
             </div>
         </div>

@@ -1,20 +1,22 @@
 <template>
     <div class="w-full xl:w-5/8">
         <div
-            class="px-4 py-5 border border-gray-200 rounded-lg flex flex-row justify-between items-end mb-4 bg-[url('https://i.postimg.cc/DZkpgVvr/Gradien2t.png')] bg-no-repeat bg-cover lg:bg-contain">
+            class="px-5 py-5 rounded-lg flex flex-row justify-between items-end mb-4 bg-[url('https://i.postimg.cc/DZkpgVvr/Gradien2t.png')] bg-no-repeat bg-cover lg:bg-contain"
+            :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800  border border-gray-200'">
             <div class="flex flex-row gap-4">
                 <img src="https://i.postimg.cc/Y9zWH67L/image.png" class="w-16 h-21" alt="">
                 <div class="flex flex-col justify-between">
-                    <p class="font-[600] text-gray-600">Reword Point</p>
-                    <span><b class="font-semibold text-3xl text-gray-600">200</b><sub
-                            class="text-3xl text-gray-600 pl-1">৳ 2000</sub></span>
+                    <p class="font-[600]">Reword Point</p>
+                    <span><b class="font-semibold text-3xl">200</b><sub
+                            class="text-3xl pl-1">৳ 2000</sub></span>
                 </div>
             </div>
-            <button class="bg-blue-600 px-3 py-1 rounded-lg text-white">Upgrade</button>
+            <button class="bg-blue-600 px-3 py-1 rounded-lg text-white/60">Upgrade</button>
         </div>
         <div class="grid grid-cols-2 gap-4">
             <div
-                class=" bg-gray-50 sm:bg-white  px-4 py-4 border-1 border-gray-200 rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain">
+                class="px-4 py-4  rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain"
+                :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : ' bg-gray-50 border-1 border-gray-200 sm:bg-white  text-gray-800'">
                 <div class="bg-blue-200 p-2 rounded-full text-blue-600">
                     <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
                         stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
@@ -26,12 +28,13 @@
                     </svg>
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
-                    <span class="font-[600] text-gray-600">Total Reward</span>
-                    <span class="font-semibold text-3xl text-gray-600">20</span>
+                    <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Reward</span>
+                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">20</span>
                 </div>
             </div>
             <div
-                class=" bg-gray-50 sm:bg-white  px-4 py-4 border-1 border-gray-200 rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain">
+                class="px-4 py-4  rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain"
+                :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : ' bg-gray-50 border-1 border-gray-200 sm:bg-white  text-gray-800'">
                 <div class="bg-blue-200 p-2 rounded-full text-blue-600">
                     <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
                         stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
@@ -39,12 +42,13 @@
                     </svg>
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
-                    <span class="font-[600] text-gray-600">Total Success</span>
-                    <span class="font-semibold text-3xl text-gray-600">16</span>
+                    <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Success</span>
+                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">16</span>
                 </div>
             </div>
             <div
-                class=" bg-gray-50 sm:bg-white  px-4 py-4 border-1 border-gray-200 rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain">
+                class="px-4 py-4  rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain"
+                :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : ' bg-gray-50 border-1 border-gray-200 sm:bg-white  text-gray-800'">
                 <div class="bg-blue-200 p-2 rounded-full text-blue-600">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
                         <path fill="currentColor"
@@ -52,12 +56,13 @@
                     </svg>
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
-                    <span class="font-[600] text-gray-600">Total Pending</span>
-                    <span class="font-semibold text-3xl text-gray-600">4</span>
+                    <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Pending</span>
+                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">4</span>
                 </div>
             </div>
             <div
-                class=" bg-gray-50 sm:bg-white  px-4 py-4 border-1 border-gray-200 rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain">
+                class="px-4 py-4  rounded-lg flex flex-row items-center bg-[url('https://i.postimg.cc/5tXz7j7v/Gradient.png')] bg-no-repeat bg-cover xl:bg-contain"
+                :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : ' bg-gray-50 border-1 border-gray-200 sm:bg-white  text-gray-800'">
                 <div class="bg-blue-200 p-2 rounded-full text-blue-600">
                     <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"
                         stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
@@ -66,8 +71,8 @@
                     </svg>
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
-                    <span class="font-[600] text-gray-600">Total Rejected</span>
-                    <span class="font-semibold text-3xl text-gray-600">0</span>
+                    <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Rejected</span>
+                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">0</span>
                 </div>
             </div>
 

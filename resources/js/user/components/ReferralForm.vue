@@ -10,7 +10,7 @@
             </div>
 
             <!-- Form Section -->
-            <div class="px-6 py-4">
+            <div class="px-5 py-4">
                 <form class="space-y-6">
                     <!-- Name Field -->
                     <div>
