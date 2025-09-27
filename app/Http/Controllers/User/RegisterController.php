@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\Referral;
 use App\Models\ReferralProfile;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -17,29 +18,71 @@ class RegisterController extends Controller
     {
         $validate = $request->validate([
             'name' => 'required',
+            'phone' => 'required|unique:users,phone',
             'email' => 'required|email||unique:users,email',
             'password' => 'required|min:6|confirmed',
         ]);
 
+        $referral_code = $request->cookie('referral_code');
+
+
         try {
-            $id = User::insertGetId([
-                'name' => $request->name,
-                'email' => $request->email,
-                'phone' => $request->phone,
-                'password' => Hash::make($request->password),
-                'created_at' => now(),
-            ]);
 
-            do {
-                $code = Str::upper(Str::random(6));
-            } while (ReferralProfile::where('referral_code', $code)->exists());
+            if ($referral_code) {
+                $referral_profile = ReferralProfile::with('user')->where('referral_code', $referral_code)->first();
 
-            ReferralProfile::insert([
-                'user_id' => $id,
-                'referral_code' => $code,
-                'referral_url' => '/r/' . $code,
-                'created_at' => now(),
-            ]);
+                if ($referral_profile) {
+                    $id = User::insertGetId([
+                        'name' => $request->name,
+                        'email' => $request->email,
+                        'phone' => $request->phone,
+                        'password' => Hash::make($request->password),
+                        'created_at' => now(),
+                    ]);
+
+                    do {
+                        $code = Str::upper(Str::random(6));
+                    } while (ReferralProfile::where('referral_code', $code)->exists());
+
+                    ReferralProfile::insert([
+                        'user_id' => $id,
+                        'referral_code' => $code,
+                        'referral_url' => '/r/' . $code,
+                        'created_at' => now(),
+                    ]);
+
+                    Referral::insert([
+                        'referrer_id' => $referral_profile->user_id,
+                        'referred_user_id' => $id,
+                        'referred_email' => $request->email,
+                        'referred_phone' => $request->phone,
+                        'created_at' => now(),
+                    ]);
+
+
+
+
+                }
+            } else {
+                $id = User::insertGetId([
+                    'name' => $request->name,
+                    'email' => $request->email,
+                    'phone' => $request->phone,
+                    'password' => Hash::make($request->password),
+                    'created_at' => now(),
+                ]);
+
+                do {
+                    $code = Str::upper(Str::random(6));
+                } while (ReferralProfile::where('referral_code', $code)->exists());
+
+                ReferralProfile::insert([
+                    'user_id' => $id,
+                    'referral_code' => $code,
+                    'referral_url' => '/r/' . $code,
+                    'created_at' => now(),
+                ]);
+            }
         } catch (Throwable $th) {
             return response()->json([
                 'success' => false,

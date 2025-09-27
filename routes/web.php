@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\LoginController as AdminLoginController;
+use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\LoginController;
 use App\Http\Controllers\User\RegisterController;
 use Illuminate\Support\Facades\Auth;
@@ -26,24 +26,19 @@ Route::controller(RegisterController::class)->group(function () {
     Route::post('/api/register', 'register');
 });
 
+// dashboard route
+Route::controller(DashboardController::class)->group(function () {
+    Route::get('/r/{referral_code}', 'redirectToRegister');
+});
+
 Route::middleware(['auth:user'])->group(function () {
     Route::get('/user/{any}', function () {
         return view('frontend.user.app');
     })->where('any', '.*');
 });
 
-//admin all route
-Route::get('/admin/login', function () {
-    return view('frontend.admin.app');
-})->name('login');
+############### admin route ###############
+require __DIR__.'/admin.php';
+################ end admin route ###############
 
-Route::controller(AdminLoginController::class)->group(function () {
-    Route::post('/api/admin/login', 'adminLogin');
-});
-
-Route::middleware(['auth:admin'])->group(function () {
-    Route::get('/admin/{any}', function () {
-        return view('frontend.admin.app');
-    })->where('any', '.*');
-});
 
