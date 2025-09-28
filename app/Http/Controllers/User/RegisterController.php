@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\PointLedger;
 use App\Models\Referral;
 use App\Models\ReferralProfile;
 use App\Models\User;
@@ -18,7 +19,7 @@ class RegisterController extends Controller
     {
         $validate = $request->validate([
             'name' => 'required',
-            'phone' => 'required|unique:users,phone',
+            'phone' => 'nullable',
             'email' => 'required|email||unique:users,email',
             'password' => 'required|min:6|confirmed',
         ]);
@@ -51,16 +52,23 @@ class RegisterController extends Controller
                         'created_at' => now(),
                     ]);
 
-                    Referral::insert([
+                    $referral_id = Referral::insertGetId([
                         'referrer_id' => $referral_profile->user_id,
                         'referred_user_id' => $id,
                         'referred_email' => $request->email,
                         'referred_phone' => $request->phone,
+                        'status' => 'pending',
                         'created_at' => now(),
                     ]);
 
 
-
+                    PointLedger::insert([
+                        'user_id' => $referral_profile->user_id,
+                        'points' => 0,
+                        'type' => 'pending',
+                        'referral_id' => $referral_id,
+                        'created_at' => now(),
+                    ]);
 
                 }
             } else {

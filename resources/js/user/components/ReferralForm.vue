@@ -1,12 +1,13 @@
 <template>
-    <div class="bg-[#020617B2] flex items-center justify-center p-4 absolute z-[99999] w-full h-full"
-        v-if="showRefferalModal" @click="handleRefferalModal">
+    <div class="bg-[#020617B2] flex items-center justify-center p-4 absolute z-[99999] w-full h-full "
+        v-if="showRefferalModal">
         <div
             class="max-w-2xl bg-white w-full sm:w-4/8 lg:w-3/8 xl:w-2/8 text-left absolute right-0 top-0 bg-[url('https://i.postimg.cc/tJWpwtfK/Gradient.png')] bg-no-repeat bg-cotain">
 
             <!-- Header -->
             <div class="text-gray-600 text-center pt-4">
                 <h1 class="text-2xl font-bold">New Connection Referred</h1>
+                <i class="fa fa-times cursor-pointer text-red-500 absolute top-6 right-6 font-bold" aria-hidden="true" @click="handleRefferalModal"></i>
             </div>
 
             <!-- Form Section -->

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\LoginController;
+use App\Http\Controllers\User\ReferralController;
 use App\Http\Controllers\User\RegisterController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -35,10 +36,13 @@ Route::middleware(['auth:user'])->group(function () {
     Route::get('/user/{any}', function () {
         return view('frontend.user.app');
     })->where('any', '.*');
+
+    //referral route
+    Route::controller(ReferralController::class)->group(function () {
+        Route::get('/api/referral/list', 'referralList');
+    });
 });
 
 ############### admin route ###############
-require __DIR__.'/admin.php';
+require __DIR__ . '/admin.php';
 ################ end admin route ###############
-
-

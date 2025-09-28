@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
@@ -21,6 +22,7 @@ class LoginController extends Controller
         $password = Hash::make($request->password);
         // return $user;
         if ($user && Hash::check($request->password, $user->password)) {
+            Session::put('user', $user);
             Auth::guard('user')->login($user);
 
             // return 'tst';
@@ -48,6 +50,7 @@ class LoginController extends Controller
 
     public function logout()
     {
+        session()->flush();
         Auth::guard('user')->logout();
         return response()->json([
             'success' => true,

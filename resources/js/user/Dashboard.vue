@@ -1,11 +1,13 @@
 <template>
     <div :class="{ 'dark': darkMode, 'light': !darkMode }" class="flex flex-row w-full relative">
         <Sidebar :dark-mode="darkMode" :social-media="socialMedia" :offers="offers" :setDarkMode="setDarkMode"
-            :setLightMode="setLightMode" :sidebarOpen="sidebarOpen" />
+            :setLightMode="setLightMode" :sidebarOpen="sidebarOpen" :toggleSidebar="toggleSidebar" />
 
         <!-- Main Content -->
-        <div class="w-[100%] lg:w-9/12 xl:w-10/12 py-4 pr-4" :class="darkMode ? 'bg-[#0F172A] text-white/60' : 'bg-gray-100 text-gray-800'">
-            <div class="rounded-lg pb-6 pt-2" :class="darkMode ? 'bg-[#020617] text-white/60' : 'bg-gray-50 text-gray-800'">
+        <div class="w-[100%] lg:w-9/12 xl:w-10/12 lg:py-4 lg:pr-4"
+            :class="darkMode ? 'bg-[#0F172A] text-white/60' : 'bg-gray-100 text-gray-800'">
+            <div class="rounded-lg lg:pb-6 pt-2"
+                :class="darkMode ? 'bg-[#020617] text-white/60' : 'bg-gray-50 text-gray-800'">
                 <!-- Header -->
                 <Header :darkMode="darkMode" />
 
@@ -22,7 +24,7 @@
                 <ReferralHistoryTable :darkMode="darkMode" />
 
                 <div
-                    class="bg-[url('https://i.postimg.cc/jjB2wWcy/Background.png')] bg-no-repeat bg-cover text-gray-600 flex flex-row items-center justify-between sm:hidden relative shadow-[0px_4px_16px_0px_rgba(0, 6, 23, .5)] z-10 mt-13 -bottom-10 ml-4">
+                    class="bg-[url('https://i.postimg.cc/jjB2wWcy/Background.png')] bg-no-repeat bg-cover text-gray-600 flex flex-row items-center justify-between sm:hidden relative shadow-[0px_4px_16px_0px_rgba(0, 6, 23, .5)] z-10 mt-13 -bottom-10 ">
                     <!-- left side menu -->
                     <div class="flex flex-row gap-6 pl-5 xs:pl-5 justify-center py-5">
                         <div class="flex flex-col items-center">

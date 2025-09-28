@@ -5,18 +5,18 @@
         :class="[
             darkMode ? 'bg-[#0F172A] text-white' : 'bg-gray-100 text-gray-800',
             sidebarOpen ? 'block' : 'hidden',
-            'lg:block lg:w-3/12 xl:w-2/12'
+            'lg:block lg:w-3/12 xl:w-2/12 transition-all duration-300 ease-in-out'
         ]">
         <div class="p-5 border-b" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
             <h1 class="text-xl font-bold flex items-center">
-                <i class="fas fa-wifi mr-2 text-blue-500"></i> Satisync Internet
+                Satisync Internet <span class="block lg:hidden"><i class="fa fa-times ml-6 text-red-500" @click="toggleSidebar"></i></span>
             </h1>
             <p class="text-sm mt-1" :class="darkMode ? 'text-gray-400' : 'text-gray-600'">Samsung, Samsung Group</p>
         </div>
 
         <nav>
             <div class="flex-1">
-                <div class="mb-8">
+                <div class="mb-8 mt-4">
                     <h2 class="text-xs uppercase tracking-wider mb-3 pl-2"
                         :class="darkMode ? 'text-blue-400' : 'text-blue-600'">Main</h2>
                     <ul>
@@ -111,9 +111,9 @@
             </div>
 
             <!-- Dark/Light Mode Toggle at Bottom of Sidebar -->
-            <div class="pt-4 border-t" :class="darkMode ? 'border-gray-700' : 'border-gray-900'">
+            <div class="pt-4 border-t" :class="darkMode ? 'border-gray-700' : 'border-gray-200'">
                 <div class="px-6 py-3 rounded-lg bg-gray-900" :class="darkMode ? 'bg-gray-800' : 'bg-blue-50'">
-                    <p class="text-sm font-semibold" :class="darkMode ? 'text-white/60':'text-white'">Enterprise</p>
+                    <p class="text-sm font-semibold" :class="darkMode ? 'text-white/60' : 'text-white'">Enterprise</p>
                     <span class="text-blue-500 text-xs">Next billing on May 1, 2025</span>
                 </div>
                 <div class="flex justify-between items-center mt-4 bg-white/90 px-3 py-3 rounded-lg">
@@ -162,6 +162,10 @@ const props = defineProps({
     sidebarOpen: {
         type: Boolean,
         default: false
+    }
+    , toggleSidebar: {
+        type: Function,
+        default: () => { }
     }
 });
 

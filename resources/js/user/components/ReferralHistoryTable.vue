@@ -36,18 +36,18 @@
 
                     <tbody class=" divide-gray-200"
                         :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800 border-1 border-gray-200'">
-                        <tr v-for="(row, index) in displayedItems" :key="index" class="transition-colors duration-150"
+                        <tr v-for="(row, index) in referralStore.referrals.data" :key="index" class="transition-colors duration-150"
                             :class="darkMode ? 'hover:bg-gray-50/20' : 'hover:bg-gray-100 '">
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">
                                 <input type="checkbox"
                                     class="h-4 w-4 border-gray-100 font-normal align-middle relative -top-0.5 rounded-md focus:ring-blue-500 cursor-pointer mr-1">
-                                {{ row.date }}
+                                {{ formatDateTimeDesktop(row.created_at) }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.name }}
+                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.referred_user.name }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.phone }}
+                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.referred_user.phone || 'N/A' }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.email }}
+                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.referred_user.email }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span :class="[
@@ -64,7 +64,7 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.discount ||
                                 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.point ||
+                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.points.points ||
                                 'N/A' }}</td>
                         </tr>
                     </tbody>
@@ -90,15 +90,15 @@
 
                     <tbody class=" divide-gray-200"
                         :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800 border-1 border-gray-200'">
-                        <tr v-for="(row, index) in displayedItems" :key="index" class="transition-colors duration-150"
+                        <tr v-for="(row, index) in referralStore.referrals.data" :key="index" class="transition-colors duration-150"
                             :class="darkMode ? 'hover:bg-gray-50/20' : 'hover:bg-gray-100 '">
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">
                                 <input type="checkbox"
                                     class="h-4 w-4 border-gray-100 font-normal align-middle relative -top-0.5 rounded-md focus:ring-blue-500 cursor-pointer mr-1">
-                                <span class="font-semibold">{{ row.name }}</span><br>
-                                <span class="pl-4.5">{{ row.date }} // {{ row.time }}</span>
+                                <span class="font-semibold">{{ row.referred_user.name }}</span><br>
+                                <span class="pl-4.5">{{ formatDateTime(row.created_at) }}</span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.point }}
+                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.points.points }}
                             </td>
                         </tr>
                     </tbody>
@@ -106,13 +106,15 @@
 
                 <!-- desktop Pagination Buttons -->
                 <div class="flex justify-between items-center mt-4 text-gray-600 overflow-hidden">
-                    <p>{{ currentPage }} of {{ itemsPerPage }} row(s) selected.</p>
+                    <p>{{ referralStore.referrals.from }}-{{ referralStore.referrals.to }}
+                        of {{ referralStore.referrals.total }} row(s) selected.
+                    </p>
                     <div class="flex items-center gap-6 text-sm">
 
-                        <div class="space-x-2 hidden sm:block">
+                        <div class="space-x-2 hidden sm:inline-block">
                             <span>Rows per page</span>
                             <select class="border rounded border-gray-600  w-12 h-7 outline-none px-1"
-                                :class="darkMode ? 'text-gray-50/20 bg-gray-100/10 border border-gray-50/20 backdrop-blur-sm' : 'text-white bg-gray-200'"
+                                :class="darkMode ? 'text-gray-50/20 bg-gray-100/10 border border-gray-50/20 backdrop-blur-sm' : 'text-gray-400 bg-white'"
                                 v-model="itemsPerPage">
                                 <option value="10">10</option>
                                 <option value="20">20</option>
@@ -122,13 +124,15 @@
                             </select>
                         </div>
 
-                        <p class='hidden sm:block'>Page {{ currentPage }} of {{ totalPages }}</p>
+                        <p class='hidden sm:block'>Page Page {{ referralStore.referrals.current_page }} of
+                            {{ referralStore.referrals.last_page }}</p>
 
                         <div class="flex justify-center items-center space-x-2">
                             <!-- Prev -->
-                            <button @click="changePage(currentPage - 1)" :disabled="currentPage === 1"
+                            <button @click="changePage(referralStore.referrals.current_page - 1)"
+                                :disabled="referralStore.referrals.current_page === 1"
                                 class="border rounded border-gray-600  w-7 h-7 flex items-center justify-center text-white"
-                                :class="darkMode ? 'bg-gray-100/10' : 'bg-gray-200'">
+                                :class="darkMode ? 'bg-gray-100/10' : 'bg-white'">
                                 <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
                                     stroke-linecap="round" stroke-linejoin="round" :class="prevBtnColor">
                                     <polyline points="11 17 6 12 11 7"></polyline>
@@ -139,7 +143,7 @@
                             <!-- First -->
                             <button @click="changePage(1)"
                                 class="border rounded border-gray-400  w-7 h-7 flex items-center justify-center text-white"
-                                :class="darkMode ? 'bg-gray-100/10' : 'bg-gray-200'">
+                                :class="darkMode ? 'bg-gray-100/10' : 'bg-white'">
                                 <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
                                     stroke-linecap="round" stroke-linejoin="round" :class="firstBtnColor">
                                     <polyline points="15 18 9 12 15 6"></polyline>
@@ -147,9 +151,9 @@
                             </button>
 
                             <!-- Last -->
-                            <button @click="changePage(totalPages)"
+                            <button @click="changePage(referralStore.referrals.last_page)"
                                 class="border rounded border-gray-600  w-7 h-7 flex items-center justify-center text-white"
-                                :class="darkMode ? 'bg-gray-100/10' : 'bg-gray-200'">
+                                :class="darkMode ? 'bg-gray-100/10' : 'bg-white'">
                                 <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
                                     stroke-linecap="round" stroke-linejoin="round" :class="lastBtnColor">
                                     <polyline points="9 18 15 12 9 6"></polyline>
@@ -157,9 +161,10 @@
                             </button>
 
                             <!-- Next -->
-                            <button @click="changePage(currentPage + 1)" :disabled="currentPage === totalPages"
+                            <button @click="changePage(referralStore.referrals.current_page + 1)"
+                                :disabled="referralStore.referrals.current_page === referralStore.referrals.last_page"
                                 class="border rounded border-gray-600 w-7 h-7 flex items-center justify-center text-white"
-                                :class="darkMode ? 'bg-gray-100/10' : 'bg-gray-200'">
+                                :class="darkMode ? 'bg-gray-100/10' : 'bg-white'">
                                 <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
                                     stroke-linecap="round" stroke-linejoin="round" :class="nextBtnColor">
                                     <polyline points="13 17 18 12 13 7"></polyline>
@@ -177,41 +182,19 @@
 </template>
 
 <script setup>
-import { ref, computed, defineProps, watchEffect } from "vue";
+import { ref, computed, defineProps, watchEffect, onMounted, watch } from "vue";
+import { useReferralStore } from "../store/referral";
 const props = defineProps({
     darkMode: Boolean,
 });
 
-// Sample data
-const tableData = [
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(270) 555-0117', email: 'nathan@gmail.com', status: 'Success', discount: 200, point: 200 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(603) 555-0123', email: 'N/A', status: 'Pending', discount: 'N/A', point: 'N/A' },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(671) 555-0110', email: 'Jessica@gmail.com', status: 'Rejected', discount: 'N/A', point: 'N/A' },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(225) 555-0118', email: 'tanya@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(302) 555-0107', email: 'N/A', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(209) 555-0104', email: 'neveeh@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(201) 555-0124', email: 'michelle@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(239) 555-0108', email: 'sanders@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(207) 555-0119', email: 'curtis@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(270) 555-0117', email: 'nathan@gmail.com', status: 'Success', discount: 200, point: 200 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(603) 555-0123', email: 'N/A', status: 'Pending', discount: 'N/A', point: 'N/A' },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(671) 555-0110', email: 'Jessica@gmail.com', status: 'Rejected', discount: 'N/A', point: 'N/A' },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(225) 555-0118', email: 'tanya@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(302) 555-0107', email: 'N/A', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(209) 555-0104', email: 'neveeh@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(201) 555-0124', email: 'michelle@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(239) 555-0108', email: 'sanders@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(207) 555-0119', email: 'curtis@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(270) 555-0117', email: 'nathan@gmail.com', status: 'Success', discount: 200, point: 200 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(603) 555-0123', email: 'N/A', status: 'Pending', discount: 'N/A', point: 'N/A' },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(671) 555-0110', email: 'Jessica@gmail.com', status: 'Rejected', discount: 'N/A', point: 'N/A' },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(225) 555-0118', email: 'tanya@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(302) 555-0107', email: 'N/A', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(209) 555-0104', email: 'neveeh@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(201) 555-0124', email: 'michelle@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(239) 555-0108', email: 'sanders@gmail.com', status: 'Success', discount: 10, point: 100 },
-    { date: '29 January, 2019', time: '16:39:24 PM', name: 'Forhad Sheikh', phone: '(207) 555-0119', email: 'curtis@gmail.com', status: 'Success', discount: 10, point: 100 }
-];
+// referral list
+const referralStore = useReferralStore();
+onMounted(() => {
+    referralStore.getReferralList();
+
+})
+
 
 const headers = ref([
     { label: 'Date', key: 'date' },
@@ -229,44 +212,73 @@ const mobileHeaders = ref([
 
 // pagination
 const itemsPerPage = ref(10);
-const currentPage = ref(1);
 
-watchEffect(() => {
-    if (tableData.length < itemsPerPage.value) {
-        itemsPerPage.value = tableData.length;
-    }
+onMounted(() => {
+    referralStore.getReferralList(1, itemsPerPage.value);
 });
 
-const totalPages = computed(() => {
-    return Math.ceil(tableData.length / itemsPerPage.value);
+watch(itemsPerPage, (newVal) => {
+    referralStore.getReferralList(1, newVal);
 });
 
 const prevBtnColor = computed(() =>
-    currentPage.value === 1 ? "text-gray-400" : "text-gray-600"
+    referralStore.referrals.current_page === 1 ? "text-gray-400" : "text-gray-600"
 );
 
 const firstBtnColor = computed(() =>
-    currentPage.value === 1 ? "text-gray-400" : "text-gray-600"
+    referralStore.referrals.current_page === 1 ? "text-gray-400" : "text-gray-600"
 );
 
 const nextBtnColor = computed(() =>
-    currentPage.value === totalPages.value ? "text-gray-400" : "text-gray-600"
+    referralStore.referrals.current_page === referralStore.referrals.last_page ? "text-gray-400" : "text-gray-600"
 );
 
 const lastBtnColor = computed(() =>
-    currentPage.value === totalPages.value ? "text-gray-400" : "text-gray-600"
+    referralStore.referrals.current_page === referralStore.referrals.last_page ? "text-gray-400" : "text-gray-600"
 );
 
-function changePage(page) {
-    if (page >= 1 && page <= totalPages.value) {
-        currentPage.value = page;
-    }
+const changePage = (page) => {
+    referralStore.getReferralList(page, itemsPerPage.value);
+};
+
+
+//date format 
+function formatDateTime(datetime) {
+  if (!datetime) return '';
+  const date = new Date(datetime);
+
+  const day = date.getDate().toString().padStart(2, '0');
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const month = monthNames[date.getMonth()];
+  const year = date.getFullYear();
+
+  let hours = date.getHours();
+  const minutes = date.getMinutes().toString().padStart(2, '0');
+  const seconds = date.getSeconds().toString().padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12; // convert to 12-hour format
+
+  return `${day} ${month} ${year} // ${hours}:${minutes}:${seconds} ${ampm}`;
 }
 
-const displayedItems = computed(() => {
-    const startIndex = (currentPage.value - 1) * itemsPerPage.value;
-    return tableData.slice(startIndex, startIndex + itemsPerPage.value)
-});
+function formatDateTimeDesktop(datetime) {
+  if (!datetime) return '';
+  const date = new Date(datetime);
 
+  const day = date.getDate().toString().padStart(2, '0');
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const month = monthNames[date.getMonth()];
+  const year = date.getFullYear();
+
+  let hours = date.getHours();
+  const minutes = date.getMinutes().toString().padStart(2, '0');
+  const seconds = date.getSeconds().toString().padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12 || 12; // convert to 12-hour format
+
+  return `${day} ${month} ${year}`;
+}
 
 </script>

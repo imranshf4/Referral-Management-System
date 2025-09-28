@@ -7,8 +7,8 @@
                 <img src="https://i.postimg.cc/Y9zWH67L/image.png" class="w-16 h-21" alt="">
                 <div class="flex flex-col justify-between">
                     <p class="font-[600]">Reword Point</p>
-                    <span><b class="font-semibold text-3xl">200</b><sub
-                            class="text-3xl pl-1">৳ 2000</sub></span>
+                    <span><b class="font-semibold text-2xl md:text-3xl">200</b><sub
+                            class="text-xl md:text-3xl pl-1">৳ 2000</sub></span>
                 </div>
             </div>
             <button class="bg-blue-600 px-3 py-1 rounded-lg text-white/60">Upgrade</button>
@@ -29,7 +29,7 @@
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
                     <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Reward</span>
-                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">20</span>
+                    <span class="font-semibold text-xl md:text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">20</span>
                 </div>
             </div>
             <div
@@ -43,7 +43,7 @@
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
                     <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Success</span>
-                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">16</span>
+                    <span class="font-semibold text-xl md:text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">16</span>
                 </div>
             </div>
             <div
@@ -57,7 +57,7 @@
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
                     <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Pending</span>
-                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">4</span>
+                    <span class="font-semibold text-xl md:text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">4</span>
                 </div>
             </div>
             <div
@@ -72,7 +72,7 @@
                 </div>
                 <div class="flex flex-col ml-4 gap-2">
                     <span class="font-[600]" :class="darkMode ? 'text-white/60':'text-gray-600'">Total Rejected</span>
-                    <span class="font-semibold text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">0</span>
+                    <span class="font-semibold text-xl md:text-3xl" :class="darkMode ? 'text-white/60':'text-gray-600'">0</span>
                 </div>
             </div>
 
