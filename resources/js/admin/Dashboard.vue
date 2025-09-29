@@ -12,7 +12,7 @@
                 <Header :darkMode="darkMode" />
                 
                 <!-- responsive table -->
-                <UserListTable :darkMode="darkMode" />
+                <ReferralHistoryTable :darkMode="darkMode" />
 
                 <div
                     class="bg-[url('https://i.postimg.cc/jjB2wWcy/Background.png')] bg-no-repeat bg-cover text-gray-600 flex flex-row items-center justify-between sm:hidden relative shadow-[0px_4px_16px_0px_rgba(0, 6, 23, .5)] z-10 mt-13 -bottom-10 ">
@@ -88,6 +88,7 @@ import axios from 'axios';
 import ReferralForm from './components/ReferralForm.vue';
 import UserListTable from './components/UserListTable.vue';
 import Header from './components/Header.vue';
+import ReferralHistoryTable from './components/ReferralHistoryTable.vue';
 
 const darkMode = ref(false);
 

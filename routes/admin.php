@@ -21,9 +21,9 @@ Route::middleware(['auth:admin'])->group(function () {
     Route::post('/api/admin/logout', [LoginController::class, 'logout']);
 
     // dashboard route
-    Route::controller(DashboardController::class)->prefix('/api')->group(function () {
+    Route::prefix('/api/admin')->controller(DashboardController::class)->group(function () {
         Route::get('/user/list', 'userList');
-        Route::get('/referrals/list', 'referralList');
+        Route::get('/referral/list', 'referralList');
         Route::post('/referrals/{referral}/approve', [DashboardController::class, 'approveReferral']);
         Route::post('/referrals/{referral}/deny', [DashboardController::class, 'denyReferral']);
     });

@@ -39,8 +39,8 @@ class DashboardController extends Controller
 
     public function approveReferral(Request $request, Referral $referral)
     {
-        $id = session()->get('admin');
-        $admin = Admin::findOrFail($id);
+        $admin = session()->get('admin');
+        // $admin = Admin::findOrFail($id);
 
         try {
             $this->referralService->approved($referral, $admin);

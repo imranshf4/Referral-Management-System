@@ -25,10 +25,6 @@
                             <th v-for="(header, index) in headers" :key="index"
                                 class="px-6 py-3 text-left text-sm  font-semibold uppercase tracking-wider cursor-pointer"
                                 @click="sortTable(header.key)">
-
-                                <input type="checkbox"
-                                    class="h-5 w-5 border-gray-100 font-normal align-middle relative -top-0.5 focus:ring-blue-500 cursor-pointer mr-1 rounded-md"
-                                    v-if="index == 0">
                                 {{ header.label }}
                             </th>
                         </tr>
@@ -36,12 +32,10 @@
 
                     <tbody class=" divide-gray-200"
                         :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800 border-1 border-gray-200'">
-                        <tr v-for="(row, index) in referralStore.referrals.data" :key="index" class="transition-colors duration-150"
+                        <tr v-for="(row, index) in adminStore.referrals.data" :key="index" class="transition-colors duration-150"
                             :class="darkMode ? 'hover:bg-gray-50/20' : 'hover:bg-gray-100 '">
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">
-                                <input type="checkbox"
-                                    class="h-4 w-4 border-gray-100 font-normal align-middle relative -top-0.5 rounded-md focus:ring-blue-500 cursor-pointer mr-1">
-                                {{ formatDateTimeDesktop(row.created_at) }}
+                                {{ index + 1 }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.referred_user.name }}
                             </td>
@@ -51,27 +45,28 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span :class="[
-                                    row.status === 'Success'
+                                    row.status === 'success'
                                         ? (darkMode ? 'bg-green-100/70 text-green-800' : 'bg-green-100 text-green-800')
-                                        : row.status === 'Pending'
+                                        : row.status === 'pending'
                                             ? (darkMode ? 'bg-yellow-100/70 text-yellow-800' : 'bg-yellow-100 text-yellow-800')
-                                            : row.status === 'Rejected'
+                                            : row.status === 'rejected'
                                                 ? (darkMode ? 'bg-red-100/70 text-red-800' : 'bg-red-100 text-red-800')
                                                 : ''
                                 ]" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full">
                                     {{ row.status }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.discount ||
-                                'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.points.points ||
-                                'N/A' }}</td>
+                            <td class="space-x-2">
+                                <button class="px-2.5 py-.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-green-400 text-white cursor-pointer" @click="approvedReferral(row.id)">Approved</button>
+                                <button class="px-2.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-red-400 text-white cursor-pointer" @click="rejectReferral(row.id)">Rejected</button>
+                            </td>
+
                         </tr>
                     </tbody>
                 </table>
 
                 <!-- Mobile Table -->
-                <table class="sm:hidden min-w-full divide-gray-200 table"
+                <!-- <table class="sm:hidden min-w-full divide-gray-200 table"
                     :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800 border-1 border-gray-200'">
                     <thead
                         :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800 border-1 border-gray-200'">
@@ -90,7 +85,7 @@
 
                     <tbody class=" divide-gray-200"
                         :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800 border-1 border-gray-200'">
-                        <tr v-for="(row, index) in referralStore.referrals.data" :key="index" class="transition-colors duration-150"
+                        <tr v-for="(row, index) in adminStore.referrals.data" :key="index" class="transition-colors duration-150"
                             :class="darkMode ? 'hover:bg-gray-50/20' : 'hover:bg-gray-100 '">
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">
                                 <input type="checkbox"
@@ -102,12 +97,12 @@
                             </td>
                         </tr>
                     </tbody>
-                </table>
+                </table> -->
 
                 <!-- desktop Pagination Buttons -->
                 <div class="flex justify-between items-center mt-4 text-gray-600 overflow-hidden">
-                    <p>{{ referralStore.referrals.from }}-{{ referralStore.referrals.to }}
-                        of {{ referralStore.referrals.total }} row(s) selected.
+                    <p>{{ adminStore.referrals.from }}-{{ adminStore.referrals.to }}
+                        of {{ adminStore.referrals.total }} row(s) selected.
                     </p>
                     <div class="flex items-center gap-6 text-sm">
 
@@ -124,13 +119,13 @@
                             </select>
                         </div>
 
-                        <p class='hidden sm:block'>Page Page {{ referralStore.referrals.current_page }} of
-                            {{ referralStore.referrals.last_page }}</p>
+                        <p class='hidden sm:block'>Page Page {{ adminStore.referrals.current_page }} of
+                            {{ adminStore.referrals.last_page }}</p>
 
                         <div class="flex justify-center items-center space-x-2">
                             <!-- Prev -->
-                            <button @click="changePage(referralStore.referrals.current_page - 1)"
-                                :disabled="referralStore.referrals.current_page === 1"
+                            <button @click="changePage(adminStore.referrals.current_page - 1)"
+                                :disabled="adminStore.referrals.current_page === 1"
                                 class="border rounded border-gray-600  w-7 h-7 flex items-center justify-center text-white"
                                 :class="darkMode ? 'bg-gray-100/10' : 'bg-white'">
                                 <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
@@ -151,7 +146,7 @@
                             </button>
 
                             <!-- Last -->
-                            <button @click="changePage(referralStore.referrals.last_page)"
+                            <button @click="changePage(adminStore.referrals.last_page)"
                                 class="border rounded border-gray-600  w-7 h-7 flex items-center justify-center text-white"
                                 :class="darkMode ? 'bg-gray-100/10' : 'bg-white'">
                                 <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
@@ -161,8 +156,8 @@
                             </button>
 
                             <!-- Next -->
-                            <button @click="changePage(referralStore.referrals.current_page + 1)"
-                                :disabled="referralStore.referrals.current_page === referralStore.referrals.last_page"
+                            <button @click="changePage(adminStore.referrals.current_page + 1)"
+                                :disabled="adminStore.referrals.current_page === adminStore.referrals.last_page"
                                 class="border rounded border-gray-600 w-7 h-7 flex items-center justify-center text-white"
                                 :class="darkMode ? 'bg-gray-100/10' : 'bg-white'">
                                 <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"
@@ -183,27 +178,25 @@
 
 <script setup>
 import { ref, computed, defineProps, watchEffect, onMounted, watch } from "vue";
-import { useReferralStore } from "../store/referral";
+import { useAdminStore } from "../stores/adminStore";
 const props = defineProps({
     darkMode: Boolean,
 });
 
 // referral list
-const referralStore = useReferralStore();
+const adminStore = useAdminStore();
 onMounted(() => {
-    referralStore.getReferralList();
-
+    adminStore.getReferralList();
 })
 
 
 const headers = ref([
-    { label: 'Date', key: 'date' },
+    { label: 'Sl', key: 'sl_no' },
     { label: 'Name', key: 'name' },
     { label: 'Phone', key: 'phone' },
     { label: 'Email', key: 'email' },
     { label: 'Status', key: 'status' },
-    { label: 'Discount', key: 'discount' },
-    { label: 'Point', key: 'point' }
+    { label: 'Action', key: 'action' },
 ]);
 const mobileHeaders = ref([
     { label: 'Channel & Date', key: 'date' },
@@ -214,31 +207,31 @@ const mobileHeaders = ref([
 const itemsPerPage = ref(10);
 
 onMounted(() => {
-    referralStore.getReferralList(1, itemsPerPage.value);
+    adminStore.getReferralList(1, itemsPerPage.value);
 });
 
 watch(itemsPerPage, (newVal) => {
-    referralStore.getReferralList(1, newVal);
+    adminStore.getReferralList(1, newVal);
 });
 
 const prevBtnColor = computed(() =>
-    referralStore.referrals.current_page === 1 ? "text-gray-400" : "text-gray-600"
+    adminStore.referrals.current_page === 1 ? "text-gray-400" : "text-gray-600"
 );
 
 const firstBtnColor = computed(() =>
-    referralStore.referrals.current_page === 1 ? "text-gray-400" : "text-gray-600"
+    adminStore.referrals.current_page === 1 ? "text-gray-400" : "text-gray-600"
 );
 
 const nextBtnColor = computed(() =>
-    referralStore.referrals.current_page === referralStore.referrals.last_page ? "text-gray-400" : "text-gray-600"
+    adminStore.referrals.current_page === adminStore.referrals.last_page ? "text-gray-400" : "text-gray-600"
 );
 
 const lastBtnColor = computed(() =>
-    referralStore.referrals.current_page === referralStore.referrals.last_page ? "text-gray-400" : "text-gray-600"
+    adminStore.referrals.current_page === adminStore.referrals.last_page ? "text-gray-400" : "text-gray-600"
 );
 
 const changePage = (page) => {
-    referralStore.getReferralList(page, itemsPerPage.value);
+    adminStore.getReferralList(page, itemsPerPage.value);
 };
 
 
@@ -280,5 +273,22 @@ function formatDateTimeDesktop(datetime) {
 
   return `${day} ${month} ${year}`;
 }
+
+//approved referral
+const approvedReferral = (referral) => {
+    adminStore.approvedReferral(referral);
+    adminStore.getReferralList();
+}
+
+//decline referral
+const declineReferral = (referral) => {
+    adminStore.declineReferral(referral);
+}
+
+//filter by status
+const statusFilter = ref('');
+const filterByStatus = () => {
+    adminStore.getReferralList(1, itemsPerPage.value, statusFilter.value);
+};
 
 </script>

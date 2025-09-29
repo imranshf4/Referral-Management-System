@@ -64,8 +64,7 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.discount ||
                                 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row.points.points ||
-                                'N/A' }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm ">{{ row?.points?.points ?? 'N/A' }}</td>
                         </tr>
                     </tbody>
                 </table>

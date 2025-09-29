@@ -52,21 +52,12 @@ class RegisterController extends Controller
                         'created_at' => now(),
                     ]);
 
-                    $referral_id = Referral::insertGetId([
+                    Referral::insertGetId([
                         'referrer_id' => $referral_profile->user_id,
                         'referred_user_id' => $id,
                         'referred_email' => $request->email,
                         'referred_phone' => $request->phone,
                         'status' => 'pending',
-                        'created_at' => now(),
-                    ]);
-
-
-                    PointLedger::insert([
-                        'user_id' => $referral_profile->user_id,
-                        'points' => 0,
-                        'type' => 'pending',
-                        'referral_id' => $referral_id,
                         'created_at' => now(),
                     ]);
 
