@@ -285,10 +285,4 @@ const declineReferral = (referral) => {
     adminStore.declineReferral(referral);
 }
 
-//filter by status
-const statusFilter = ref('');
-const filterByStatus = () => {
-    adminStore.getReferralList(1, itemsPerPage.value, statusFilter.value);
-};
-
 </script>
