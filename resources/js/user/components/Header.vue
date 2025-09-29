@@ -1,18 +1,30 @@
 <template>
+
     <header class="flex sm:hidden justify-between items-center theme-transition px-5 pb-4 pt-2 rounded-t-lg relative"
         :class="darkMode ? 'bg-[#020617] text-white/70 border-b-1 border-gray-50/20' : ' bg-gray-50 border-b border-gray-200 sm:bg-white  text-gray-800'">
         <!-- Package Info Section -->
-        <div class="flex items-center space-x-4">
-            <div
-                class="w-18 h-18 font-semibold rounded-full border-4 border-blue-600 border-l-slate-200 flex flex-col items-center justify-center text-sm">
-                <span>21</span>
-                <span>
-                    days left
-                </span>
+        <div class="flex items-center  space-x-4">
+            <div class="flex justify-start">
+                <div class="relative">
+                    <svg class="w-15 h-15" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" stroke="#e5e7eb" stroke-width="8" fill="transparent" />
+
+                        <circle class="progress-ring__circle" cx="50" cy="50" r="45" :stroke="selectedColor"
+                            stroke-width="8" fill="transparent" stroke-linecap="round" :stroke-dasharray="circumference"
+                            :stroke-dashoffset="strokeDashOffset" />
+                    </svg>
+
+                    <div class="absolute inset-0 flex items-center justify-center flex-col">
+                        <span class="text-md font-bold text-blue-600 -mt-1">
+                            21
+                        </span>
+                        <span class="text-[10px] text-gray-500 -mt-1">days left</span>
+                    </div>
+                </div>
             </div>
             <div>
-                <h2 class="text-sm">Package 1</h2>
-                <p class="mt-1 text-sm">Next billing on <span class="font-semibold">May 1, 2025</span>
+                <h2 class="text-sm font-semibold">Package 1</h2>
+                <p class="mt-1 text-sm text-blue-600">Next billing on <span class="">May 1, 2025</span>
                 </p>
             </div>
         </div>
@@ -28,6 +40,7 @@
             </div>
         </div>
     </header>
+
     <header class="hidden sm:flex justify-between items-center theme-transition px-5 py-4 rounded-t-lg relative"
         :class="darkMode ? 'bg-[#020617] text-white border-b-1 border-gray-50/20' : ' bg-gray-50 border-b border-gray-200 sm:bg-white  text-gray-800'">
         <div class="w-4/8 sm:w-3/8 lg:w-2/8 relative">
@@ -90,7 +103,7 @@
     </header>
 </template>
 <script setup>
-import { defineProps, ref } from "vue";
+import { computed, defineProps, ref } from "vue";
 
 const props = defineProps({
     darkMode: Boolean,
@@ -106,4 +119,57 @@ const logout = () => {
         window.location.href = '/';
     })
 };
+
+const selectedColor = ref('#3b82f6');
+
+// Computed properties for circular progress
+const circumference = 230;
+
 </script>
+<style>
+.progress-ring__circle {
+    transition: stroke-dashoffset 0.35s;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+/* Custom styles for linear progress bar */
+.linear-progress {
+    transition: width 0.5s ease-in-out;
+}
+
+/* Custom slider styling */
+.slider {
+    -webkit-appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: #e5e7eb;
+    outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+</style>

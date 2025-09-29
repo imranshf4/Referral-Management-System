@@ -1,15 +1,16 @@
 <?php
-
+namespace App\Services;
 use App\Events\ReferralApproved;
 use App\Events\ReferralDenied;
+use App\Models\Admin;
 use App\Models\PointLedger;
 use App\Models\Referral;
-use App\Models\User;
+use Exception;
 use Illuminate\Support\Facades\DB;
 
 class ReferralService
 {
-    public function approved(Referral $referral, User $admin)
+    public function approved(Referral $referral, Admin $admin)
     {
         if ($referral->status !== 'pending') {
             throw new \Exception('Only pending referrals can be approved');

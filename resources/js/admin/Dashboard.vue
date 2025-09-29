@@ -10,18 +10,9 @@
                 :class="darkMode ? 'bg-[#020617] text-white/60' : 'bg-gray-50 text-gray-800'">
                 <!-- Header -->
                 <Header :darkMode="darkMode" />
-
-                <!-- Content Area -->
-                <div class="flex flex-col md:flex-row gap-6 px-5 pb-4 pt-6">
-                    <CopyReferralLink :darkMode="darkMode" :showRefferalModal="showRefferalModal"
-                        :handleRefferalModal="handleRefferalModal" />
-
-                    <!-- card area -->
-                    <PointsBalanceCard :darkMode="darkMode" />
-                </div>
-
+                
                 <!-- responsive table -->
-                <ReferralHistoryTable :darkMode="darkMode" />
+                <UserListTable :darkMode="darkMode" />
 
                 <div
                     class="bg-[url('https://i.postimg.cc/jjB2wWcy/Background.png')] bg-no-repeat bg-cover text-gray-600 flex flex-row items-center justify-between sm:hidden relative shadow-[0px_4px_16px_0px_rgba(0, 6, 23, .5)] z-10 mt-13 -bottom-10 ">
@@ -95,9 +86,7 @@ import { computed, onMounted, ref, watchEffect } from 'vue';
 import Sidebar from './components/Sidebar.vue';
 import axios from 'axios';
 import ReferralForm from './components/ReferralForm.vue';
-import ReferralHistoryTable from './components/ReferralHistoryTable.vue';
-import CopyReferralLink from './components/CopyReferralLink.vue';
-import PointsBalanceCard from './components/PointsBalanceCard.vue';
+import UserListTable from './components/UserListTable.vue';
 import Header from './components/Header.vue';
 
 const darkMode = ref(false);

@@ -3,8 +3,11 @@ import { createApp } from 'vue';
 import App from './App.vue';
 // import Example from './admin/components/Example.vue';
 import router from './router';
+import { createPinia } from 'pinia';
 
 const app = createApp(App);
-// app.component('example-component', Example);
+const pinia = createPinia();
+
 app.use(router);
+app.use(pinia);
 app.mount('#adminApp');

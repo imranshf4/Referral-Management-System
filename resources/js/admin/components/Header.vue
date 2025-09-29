@@ -1,34 +1,5 @@
 <template>
-    <header class="flex sm:hidden justify-between items-center theme-transition px-5 pb-4 pt-2 rounded-t-lg relative"
-        :class="darkMode ? 'bg-[#020617] text-white/70 border-b-1 border-gray-50/20' : ' bg-gray-50 border-b border-gray-200 sm:bg-white  text-gray-800'">
-        <!-- Package Info Section -->
-        <div class="flex items-center space-x-4">
-            <div
-                class="w-18 h-18 font-semibold rounded-full border-4 border-blue-600 border-l-slate-200 flex flex-col items-center justify-center text-sm">
-                <span>21</span>
-                <span>
-                    days left
-                </span>
-            </div>
-            <div>
-                <h2 class="text-sm">Package 1</h2>
-                <p class="mt-1 text-sm">Next billing on <span class="font-semibold">May 1, 2025</span>
-                </p>
-            </div>
-        </div>
-        <div class="text-right">
-            <div class="relative">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                </svg>
-                <span
-                    class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 text-xs flex items-center justify-center">3</span>
-            </div>
-        </div>
-    </header>
-    <header class="hidden sm:flex justify-between items-center theme-transition px-5 py-4 rounded-t-lg relative"
+    <header class="flex justify-between items-center theme-transition px-5 py-4 rounded-t-lg relative"
         :class="darkMode ? 'bg-[#020617] text-white border-b-1 border-gray-50/20' : ' bg-gray-50 border-b border-gray-200 sm:bg-white  text-gray-800'">
         <div class="w-4/8 sm:w-3/8 lg:w-2/8 relative">
             <input type="text" placeholder="Type a command or search..."

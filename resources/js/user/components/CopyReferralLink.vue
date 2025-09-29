@@ -1,12 +1,12 @@
 <template>
-    <div class="w-full xl:w-3/8 bg-blue-600 px-7 py-5 rounded-lg flex flex-col justify-between">
+    <div class="w-full xl:w-3/8 px-7 py-5 rounded-lg flex flex-col justify-between" :class="darkMode ? 'bg-blue-600' : 'bg-gray-900'">
         <h1 class="text-3xl font-bold mb-2" :class="darkMode ? 'text-white/60' : 'text-white'">Refried friend and Get ৳10 off Get up to ৳600.
         </h1>
         <div>
             <p class="text-sm mb-1" :class="darkMode ? 'text-white/60' : 'text-white'">Your referral invite link</p>
             <div class="flex flex-row gap-2">
                 <input type="text" placeholder="saltsync.com/EApVptt1jL3saltsync.com/EApVptt1jL3" v-model="referralLink"
-                    class="bg-blue-600 focus:outline-none focus:shadow-outline border border-gray-50 rounded-lg px-4 block w-full appearance-none leading-normal focus:ring-2 focus:ring-blue-600">
+                    class="bg-white text-gray-600 focus:outline-none focus:shadow-outline border border-gray-500 rounded-lg px-4 block w-full appearance-none leading-normal focus:ring-2 focus:ring-blue-600">
                 <button
                     class=" bg-gray-50 sm:bg-white  px-4 py-2 rounded-lg flex items-center gap-2 cursor-pointer text-[16px] text-gray-600" @click="copyReferralLink"><svg
                         viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"

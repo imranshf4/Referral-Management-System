@@ -7,20 +7,22 @@ use App\Models\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
    public function adminLogin(Request $request)
     {
         // return $request->all();
-        $user = Admin::where('email', $request->email)->first();
-        // $user->email = $request->email;
-        // $user->password = Hash::make($request->password);
-        // $user->save();
+        $admin = Admin::where('email', $request->email)->first();
+        // $admin->email = $request->email;
+        // $admin->password = Hash::make($request->password);
+        // $admin->save();
         $password = Hash::make($request->password);
-        // return $user;
-        if ($user && Hash::check($request->password, $user->password)) {
-            Auth::guard('admin')->login($user);
+        // return $admin;
+        if ($admin && Hash::check($request->password, $admin->password)) {
+            Session::put('admin', $admin);
+            Auth::guard('admin')->login($admin);
 
             // return 'tst';
 
@@ -44,4 +46,15 @@ class LoginController extends Controller
             'message' => 'Invalid credentials'
         ], 401);
     }
+
+    public function logout()
+    {
+        session()->flush();
+        Auth::guard('admin')->logout();
+        return response()->json([
+            'success' => true,
+            'message' => 'Successfully logged out'
+        ]);
+    }
+
 }
