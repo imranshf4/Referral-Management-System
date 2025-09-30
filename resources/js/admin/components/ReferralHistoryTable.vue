@@ -32,7 +32,8 @@
 
                     <tbody class=" divide-gray-200"
                         :class="darkMode ? 'bg-[#020617] text-white/60 border-1 border-gray-50/20' : 'bg-gray-50 text-gray-800 border-1 border-gray-200'">
-                        <tr v-for="(row, index) in adminStore.referrals.data" :key="index" class="transition-colors duration-150"
+                        <tr v-for="(row, index) in adminStore.referrals.data" :key="index"
+                            class="transition-colors duration-150"
                             :class="darkMode ? 'hover:bg-gray-50/20' : 'hover:bg-gray-100 '">
                             <td class="px-6 py-4 whitespace-nowrap text-sm ">
                                 {{ index + 1 }}
@@ -57,8 +58,12 @@
                                 </span>
                             </td>
                             <td class="space-x-2">
-                                <button class="px-2.5 py-.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-green-400 text-white cursor-pointer" @click="approvedReferral(row.id)">Approved</button>
-                                <button class="px-2.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-red-400 text-white cursor-pointer" @click="rejectedReferral(row.id)">Rejected</button>
+                                <button
+                                    class="px-2.5 py-.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-green-400 text-white cursor-pointer"
+                                    @click="approveReferral(row.id)">Approved</button>
+                                <button
+                                    class="px-2.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-red-400 text-white cursor-pointer"
+                                    @click="rejectReferral(row.id)">Rejected</button>
                             </td>
 
                         </tr>
@@ -179,6 +184,7 @@
 <script setup>
 import { ref, computed, defineProps, watchEffect, onMounted, watch } from "vue";
 import { useAdminStore } from "../stores/adminStore";
+import Swal from 'sweetalert2';
 const props = defineProps({
     darkMode: Boolean,
 });
@@ -237,53 +243,97 @@ const changePage = (page) => {
 
 //date format 
 function formatDateTime(datetime) {
-  if (!datetime) return '';
-  const date = new Date(datetime);
+    if (!datetime) return '';
+    const date = new Date(datetime);
 
-  const day = date.getDate().toString().padStart(2, '0');
-  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const month = monthNames[date.getMonth()];
-  const year = date.getFullYear();
+    const day = date.getDate().toString().padStart(2, '0');
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const month = monthNames[date.getMonth()];
+    const year = date.getFullYear();
 
-  let hours = date.getHours();
-  const minutes = date.getMinutes().toString().padStart(2, '0');
-  const seconds = date.getSeconds().toString().padStart(2, '0');
-  const ampm = hours >= 12 ? 'PM' : 'AM';
-  hours = hours % 12 || 12; // convert to 12-hour format
+    let hours = date.getHours();
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    const seconds = date.getSeconds().toString().padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12 || 12; // convert to 12-hour format
 
-  return `${day} ${month} ${year} // ${hours}:${minutes}:${seconds} ${ampm}`;
+    return `${day} ${month} ${year} // ${hours}:${minutes}:${seconds} ${ampm}`;
 }
 
 function formatDateTimeDesktop(datetime) {
-  if (!datetime) return '';
-  const date = new Date(datetime);
+    if (!datetime) return '';
+    const date = new Date(datetime);
 
-  const day = date.getDate().toString().padStart(2, '0');
-  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-                      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const month = monthNames[date.getMonth()];
-  const year = date.getFullYear();
+    const day = date.getDate().toString().padStart(2, '0');
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const month = monthNames[date.getMonth()];
+    const year = date.getFullYear();
 
-  let hours = date.getHours();
-  const minutes = date.getMinutes().toString().padStart(2, '0');
-  const seconds = date.getSeconds().toString().padStart(2, '0');
-  const ampm = hours >= 12 ? 'PM' : 'AM';
-  hours = hours % 12 || 12; // convert to 12-hour format
+    let hours = date.getHours();
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    const seconds = date.getSeconds().toString().padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12 || 12; // convert to 12-hour format
 
-  return `${day} ${month} ${year}`;
+    return `${day} ${month} ${year}`;
 }
 
-//approved referral
-const approvedReferral = (referral) => {
-    adminStore.approvedReferral(referral);
-    adminStore.getReferralList();
-}
+// Approve referral
+const approveReferral = async (id) => {
+    try {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You want to approve this referral?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, approve it!"
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                await adminStore.approvedReferral(id);
+                Swal.fire("Approved!", "Referral has been approved.", "success");
+                adminStore.getReferralList();
+            }
+        });
 
-//decline referral
-const rejectedReferral = (referral) => {
-    adminStore.rejectedReferral(referral);
-    adminStore.getReferralList();
-}
+    } catch (error) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: error.response?.data?.message || 'Something went wrong!',
+        });
+    }
+};
+
+// Reject referral
+const rejectReferral = async (id) => {
+    try {
+         Swal.fire({
+            title: "Are you sure?",
+            text: "You want to reject this referral?",
+            icon: "error",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, reject it!"
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                await adminStore.rejectedReferral(id);
+                Swal.fire("Rejected!", "Referral has been rejected.", "success");
+                adminStore.getReferralList();
+            }
+        });
+        
+    } catch (error) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: error.response?.data?.message || 'Something went wrong!',
+        });
+    }
+};
 
 </script>
