@@ -41,7 +41,7 @@
         </div>
     </header>
 
-    <header class="flex justify-between items-center theme-transition px-5 py-4 rounded-t-lg relative"
+    <header class="hidden sm:flex justify-between items-center theme-transition px-5 py-4 rounded-t-lg relative"
         :class="darkMode ? 'bg-[#020617] text-white border-b-1 border-gray-50/20' : ' bg-gray-50 border-b border-gray-200  text-gray-800'">
         <div class="w-4/8 sm:w-3/8 lg:w-2/8 relative">
             <input type="text" placeholder="Type a command or search..."
