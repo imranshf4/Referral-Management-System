@@ -20,11 +20,10 @@ class Referral extends Model
 
     public function points()
     {
-        return $this->hasOne(PointLedger::class, 'referral_id', 'id')->select('id', 'points', 'type', 'referral_id', 'transaction_id', 'meta')->withDefault([
-            'points' => 0,
-            'type' => null,
-            'transaction_id' => null,
-            'meta' => null,
-        ]);;
-    }
+        return $this->hasOne(PointLedger::class, 'referral_id', 'id')
+        ->select('id', 'points', 'referral_id') // only select needed fields
+        ->withDefault([
+            'points' => 0, // default 0 if no points
+        ]);
+}
 }

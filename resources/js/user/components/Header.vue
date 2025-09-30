@@ -41,8 +41,8 @@
         </div>
     </header>
 
-    <header class="hidden sm:flex justify-between items-center theme-transition px-5 py-4 rounded-t-lg relative"
-        :class="darkMode ? 'bg-[#020617] text-white border-b-1 border-gray-50/20' : ' bg-gray-50 border-b border-gray-200 text-gray-800'">
+    <header class="flex justify-between items-center theme-transition px-5 py-4 rounded-t-lg relative"
+        :class="darkMode ? 'bg-[#020617] text-white border-b-1 border-gray-50/20' : ' bg-gray-50 border-b border-gray-200  text-gray-800'">
         <div class="w-4/8 sm:w-3/8 lg:w-2/8 relative">
             <input type="text" placeholder="Type a command or search..."
                 class="rounded-lg py-2 px-4 pl-10 block w-full "
@@ -56,7 +56,7 @@
         </div>
         <div class="flex items-center space-x-4">
             <div class="flex items-center space-x-2 px-3 py-2 rounded-lg"
-                :class="darkMode ? 'text-white/60 bg-gray-100/10' : 'text-white bg-gray-400'">
+                :class="darkMode ? 'text-white/60 bg-gray-100/10' : 'text-white bg-gray-200'">
                 <div>
                     <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"
                         stroke-linecap="round" stroke-linejoin="round" class="css-i6dzq1">
@@ -76,7 +76,7 @@
             </div>
             <div class="relative">
                 <div class="flex items-center px-3 py-1.5 rounded-lg cursor-pointer"
-                    :class="darkMode ? 'text-white/60 bg-gray-100/10 border border-gray-50/40' : 'text-white bg-gray-400 border border-white/80'"
+                    :class="darkMode ? 'text-white/60 bg-gray-100/10 border border-gray-50/40' : 'text-white bg-gray-200 border border-white/80'"
                     @click="profileModal = !profileModal">
                     <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXZhdGFyfGVufDB8fDB8fHww"
                         alt="User" class="w-6 h-6 rounded-full">
@@ -86,7 +86,7 @@
                     </svg>
                 </div>
                 <div class="text-right rounded-lg absolute right-0 w-[180px] z-[99999999]"
-                    :class="darkMode ? 'text-white/60 bg-gray-100/10 border border-gray-50/20 backdrop-blur-sm' : 'text-white bg-gray-400'"
+                    :class="darkMode ? 'text-white/60 bg-gray-100/10 border border-gray-50/20 backdrop-blur-sm' : 'text-gray-600 bg-gray-200'"
                     v-if="profileModal">
                     <p class="pt-2 pr-3 pb-1 cursor-pointer"
                         :class="darkMode ? 'text-gray-50/40 border-b border-white/20' : ' border-b border-white/80'">
