@@ -30,5 +30,8 @@ export const useAdminStore = defineStore('useAdminStore', {
     approvedReferral(id) {
       return axios.post(`/api/admin/referrals/${id}/approve`);
     },
+    rejectedReferral(id) {
+      return axios.post(`/api/admin/referrals/${id}/deny`);
+    },
   }
 });

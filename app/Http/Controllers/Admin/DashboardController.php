@@ -58,11 +58,12 @@ class DashboardController extends Controller
 
     public function denyReferral(Request $request, Referral $referral)
     {
+        $admin = session()->get('admin');
         try {
             $referral = $this->referralService->denyReferral(
                 $referral,
-                $request->admin_id,
-                $request->note
+                $admin->id,
+                'Referral denied by admin'
             );
 
             return response()->json([

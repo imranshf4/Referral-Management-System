@@ -58,7 +58,7 @@
                             </td>
                             <td class="space-x-2">
                                 <button class="px-2.5 py-.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-green-400 text-white cursor-pointer" @click="approvedReferral(row.id)">Approved</button>
-                                <button class="px-2.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-red-400 text-white cursor-pointer" @click="rejectReferral(row.id)">Rejected</button>
+                                <button class="px-2.5 inline-flex text-xs leading-5 font-semibold rounded-sm bg-red-400 text-white cursor-pointer" @click="rejectedReferral(row.id)">Rejected</button>
                             </td>
 
                         </tr>
@@ -281,8 +281,9 @@ const approvedReferral = (referral) => {
 }
 
 //decline referral
-const declineReferral = (referral) => {
-    adminStore.declineReferral(referral);
+const rejectedReferral = (referral) => {
+    adminStore.rejectedReferral(referral);
+    adminStore.getReferralList();
 }
 
 </script>
