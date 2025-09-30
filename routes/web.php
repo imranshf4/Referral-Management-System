@@ -30,6 +30,7 @@ Route::controller(RegisterController::class)->group(function () {
 // dashboard route
 Route::controller(DashboardController::class)->group(function () {
     Route::get('/r/{referral_code}', 'redirectToRegister');
+    Route::get('/api/dashboard/calculation', 'calculation');
 });
 
 Route::middleware(['auth:user'])->group(function () {

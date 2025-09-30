@@ -55,7 +55,8 @@
 </template>
 <script setup>
 import { defineProps, ref } from "vue";
-
+import { useDashboardStore } from "../store/dashboard";
+const referralUrl = useDashboardStore();
 const props = defineProps({
     darkMode: Boolean,
     showRefferalModal: Boolean,
@@ -64,7 +65,11 @@ const props = defineProps({
     },
 });
 
-const referralLink = ref('https://example.com/your-referral-link');
+const onMounted = () => {
+    referralUrl.getCardCalculation();
+};
+
+const referralLink = ref(`http://127.0.0.1:8000${referralUrl.referralProfile.referral_url}`);
 const copyReferralLink = () => {
     navigator.clipboard.writeText(referralLink.value);
     alert("Copied the text: " + referralLink.value);
